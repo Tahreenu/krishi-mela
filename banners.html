@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Banner styles — Scientific Events</title>
+<style>
+  :root{
+    --green:#1b7a3d;--green-dark:#11592c;--green-soft:#e8f4ec;
+    --amber:#f5a623;--amber-dark:#d98a09;
+    --ink:#1d2b22;--muted:#5d6b62;--line:#edf1ef;--bg:#f8faf9;--white:#fff;
+    --shadow:0 1px 2px rgba(17,89,44,.04),0 4px 16px rgba(17,89,44,.05);--shadow-lg:0 12px 36px rgba(17,89,44,.10);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Kannada",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .ic{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;border:2px solid transparent;transition:.15s}
+  .btn-amber{background:var(--amber);color:#3a2a00}.btn-amber:hover{background:var(--amber-dark)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-dark{background:var(--green-dark);color:#fff}.btn-dark:hover{background:#0c4422}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase}
+
+  /* page chrome */
+  .page-head{padding:40px 0 6px;text-align:center}
+  .page-head h1{font-size:26px;letter-spacing:-.01em}
+  .page-head p{color:var(--muted);margin-top:6px;font-size:14.5px}
+  .label{max-width:var(--maxw);margin:46px auto 12px;padding:0 20px;display:flex;align-items:center;gap:12px}
+  .label .n{background:var(--green-dark);color:#fff;font-weight:800;font-size:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .label b{font-size:16px}.label span{color:var(--muted);font-size:13.5px}
+  .frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:1180px;margin:0 auto;box-shadow:var(--shadow-lg);background:#fff}
+
+  /* ---------- OPTION 1: frosted panel over photo ---------- */
+  .b1{position:relative;min-height:380px;display:flex;align-items:center;padding:48px 0;
+    background:linear-gradient(90deg,rgba(13,40,26,.3),rgba(13,40,26,.05) 60%),url("assets/stock-field.jpg") center/cover}
+  .b1 .card{max-width:430px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-radius:16px;padding:34px;box-shadow:var(--shadow-lg)}
+  .b1 .eyebrow{color:var(--green)}
+  .b1 h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;margin:12px 0 4px;line-height:1.05}
+  .b1 .knl{color:var(--green-dark);font-weight:600;font-size:15px}
+  .b1 p{color:var(--muted);margin:14px 0 22px;font-size:15px}
+
+  /* ---------- OPTION 2: split 50/50, solid green + photo ---------- */
+  .b2{display:grid;grid-template-columns:1fr 1fr;min-height:400px}
+  .b2 .panel{background:linear-gradient(160deg,var(--green-dark),var(--green));color:#fff;padding:56px 50px;display:flex;flex-direction:column;justify-content:center}
+  .b2 .eyebrow{color:#bfe6cd}
+  .b2 h2{font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.02em;margin:14px 0 4px;line-height:1.04}
+  .b2 .knl{color:#d2ecdb;font-weight:600;font-size:16px}
+  .b2 p{color:#e6f2ea;margin:16px 0 26px;font-size:15.5px;max-width:420px}
+  .b2 .pic{background:url("assets/ev-conference.jpg") center/cover}
+
+  /* ---------- OPTION 3: centered gradient overlay ---------- */
+  .b3{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:60px 0;
+    background:linear-gradient(rgba(13,40,26,.55),rgba(13,40,26,.72)),url("assets/ev-lab.jpg") center/cover}
+  .b3 .eyebrow{background:rgba(255,255,255,.15);padding:7px 15px;border-radius:30px;color:#fff}
+  .b3 h2{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.02em;margin:18px 0 4px;line-height:1.03}
+  .b3 .knl{color:#d2ecdb;font-weight:600;font-size:clamp(16px,2.4vw,22px)}
+  .b3 p{color:#e6f2ea;margin:16px auto 26px;font-size:16.5px;max-width:560px}
+  .b3 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- OPTION 4: editorial light + image card ---------- */
+  .b4{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0;background:#fff}
+  .b4 .eyebrow{color:var(--green)}
+  .b4 h2{font-size:clamp(32px,4vw,50px);font-weight:800;letter-spacing:-.025em;margin:14px 0 4px;line-height:1.02}
+  .b4 .knl{color:var(--green-dark);font-weight:600;font-size:16px}
+  .b4 p{color:var(--muted);margin:16px 0 26px;font-size:16px;max-width:460px}
+  .b4 .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .b4 .art{position:relative}
+  .b4 .art img{width:100%;height:360px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow-lg)}
+  .b4 .art .badge{position:absolute;left:-16px;bottom:-16px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:var(--shadow-lg)}
+  .b4 .art .badge b{display:block;color:var(--green-dark);font-size:22px;line-height:1}
+  .b4 .art .badge span{font-size:12px;color:var(--muted)}
+
+  /* ---------- OPTION 5: photo + bottom stat band ---------- */
+  .b5{position:relative}
+  .b5 .img{min-height:360px;background:linear-gradient(90deg,rgba(13,40,26,.4),transparent 55%),url("assets/poster.jpg") center/cover;
+    display:flex;align-items:center;padding:50px 0;color:#fff}
+  .b5 .eyebrow{color:#bfe6cd}
+  .b5 h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em;margin:12px 0 4px;line-height:1.04}
+  .b5 .knl{color:#d2ecdb;font-weight:600;font-size:15px}
+  .b5 p{color:#eef6f0;margin:14px 0 22px;font-size:15.5px;max-width:430px}
+  .b5 .band{background:var(--green-dark);color:#fff}
+  .b5 .band .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:20px 20px}
+  .b5 .band .it b{font-size:20px;font-weight:800}.b5 .band .it span{font-size:12.5px;color:#bfe6cd;display:block}
+
+  @media(max-width:820px){
+    .b2,.b4{grid-template-columns:1fr}
+    .b2 .pic{min-height:240px}
+    .b4 .art img{height:280px}
+    .b5 .band .wrap{justify-content:flex-start;gap:26px}
+  }
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><line x1="7" y1="15" x2="17" y2="15"/></symbol></svg>
+
+<div class="page-head"><div class="wrap"><h1>Banner styles — pick one</h1><p>All use the homepage green / amber palette &amp; fonts. Tell me the number to lock into the events page.</p></div></div>
+
+<!-- 1 -->
+<div class="label"><span class="n">1</span><b>Frosted panel over photo</b><span>— current style (Pipers-inspired)</span></div>
+<div class="frame"><section class="b1"><div class="wrap"><div class="card">
+  <span class="eyebrow"><svg class="ic"><use href="#i-flask"/></svg> Conferences · Seminars · Science Week</span>
+  <h2>Scientific Events</h2>
+  <div class="knl">ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು · UAS Bangalore</div>
+  <p>Conferences, symposia, training programmes and flagship events advancing agricultural science.</p>
+  <a class="btn btn-amber"><svg class="ic"><use href="#i-cal"/></svg> Browse events</a>
+</div></div></section></div>
+
+<!-- 2 -->
+<div class="label"><span class="n">2</span><b>Split — solid green + photo</b><span>— bold, premium, app-like</span></div>
+<div class="frame"><section class="b2">
+  <div class="panel">
+    <span class="eyebrow">Conferences · Seminars · Science Week</span>
+    <h2>Scientific Events</h2>
+    <div class="knl">ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು</div>
+    <p>Conferences, symposia, training programmes and flagship events advancing agricultural science.</p>
+    <div><a class="btn btn-amber"><svg class="ic"><use href="#i-cal"/></svg> Browse events</a></div>
+  </div>
+  <div class="pic"></div>
+</section></div>
+
+<!-- 3 -->
+<div class="label"><span class="n">3</span><b>Centered overlay</b><span>— classic homepage hero, centered</span></div>
+<div class="frame"><section class="b3"><div class="wrap">
+  <span class="eyebrow">Conferences · Seminars · Workshops · Science Week</span>
+  <h2>Scientific Events</h2>
+  <div class="knl">ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು · UAS Bangalore</div>
+  <p>Discover conferences, symposia, training programmes and flagship events advancing agricultural science — all in one place.</p>
+  <div class="cta"><a class="btn btn-amber"><svg class="ic"><use href="#i-cal"/></svg> Browse events</a><a class="btn btn-ghost">View categories</a></div>
+</div></section></div>
+
+<!-- 4 -->
+<div class="label"><span class="n">4</span><b>Editorial — light + image card</b><span>— calm, modern, lots of whitespace</span></div>
+<div class="frame"><section class="b4"><div class="wrap" style="display:contents">
+  <div>
+    <span class="eyebrow"><svg class="ic"><use href="#i-flask"/></svg> Conferences · Seminars · Science Week</span>
+    <h2>Scientific Events</h2>
+    <div class="knl">ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು · UAS Bangalore</div>
+    <p>Conferences, symposia, training programmes and flagship events advancing agricultural science — all in one place.</p>
+    <div class="cta"><a class="btn btn-amber"><svg class="ic"><use href="#i-cal"/></svg> Browse events</a><a class="btn btn-dark">Categories</a></div>
+  </div>
+  <div class="art"><img src="assets/ev-seminar.jpg" alt=""><div class="badge"><b>60</b><span>Years of events</span></div></div>
+</div></section></div>
+
+<!-- 5 -->
+<div class="label"><span class="n">5</span><b>Photo + stat band</b><span>— banner with facts strip built in</span></div>
+<div class="frame"><section class="b5">
+  <div class="img"><div class="wrap">
+    <span class="eyebrow">Conferences · Seminars · Science Week</span>
+    <h2>Scientific Events</h2>
+    <div class="knl">ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು</div>
+    <p>Conferences, symposia, training &amp; flagship events advancing agricultural science.</p>
+    <a class="btn btn-amber"><svg class="ic"><use href="#i-cal"/></svg> Browse events</a>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="it"><b>8</b><span>Upcoming events</span></div>
+    <div class="it"><b>8</b><span>Categories</span></div>
+    <div class="it"><b>2026</b><span>Science Week</span></div>
+    <div class="it"><b>60</b><span>Years of legacy</span></div>
+  </div></div>
+</section></div>
+
+<div style="height:60px"></div>
+</body>
+</html>

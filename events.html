@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scientific Events — UAS Bangalore</title>
+<style>
+  :root{
+    --green:#1b7a3d;--green-dark:#11592c;--green-soft:#e8f4ec;
+    --amber:#f5a623;--amber-dark:#d98a09;
+    --ink:#1d2b22;--muted:#5d6b62;--line:#edf1ef;--bg:#f8faf9;--white:#fff;
+    --radius:16px;--shadow:0 1px 2px rgba(17,89,44,.04),0 4px 16px rgba(17,89,44,.05);--shadow-lg:0 12px 36px rgba(17,89,44,.10);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Kannada",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .kn{font-size:.86em;color:var(--muted);font-weight:500}
+  .ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex:none}
+
+  /* global bar */
+  .gov-bar{background:var(--green-dark);color:#dceee2;font-size:13px}
+  .gov-bar .wrap{display:flex;align-items:center;justify-content:space-between;height:38px;gap:16px}
+  .gov-bar .links{display:flex;gap:18px;flex-wrap:wrap}
+  .gov-bar a{opacity:.9}.gov-bar a:hover{opacity:1;text-decoration:underline}
+  .gov-bar .lang button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;
+    padding:3px 10px;border-radius:20px;cursor:pointer;font-size:12px;font-family:inherit}
+  .gov-bar .lang button.active{background:var(--amber);border-color:var(--amber);color:#3a2a00;font-weight:600}
+
+  /* header */
+  header.site{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .brand{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand .logo{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--green-soft)}
+  .brand .logo img{width:100%;height:100%;object-fit:cover}
+  .brand h1{font-size:18px;line-height:1.2}
+  .brand .sub{font-size:12.5px;color:var(--muted)}
+  .nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+  .nav ul{display:flex;list-style:none;gap:4px}
+  .nav a{display:block;padding:13px 14px;font-weight:600;font-size:14.5px;border-bottom:3px solid transparent}
+  .nav a:hover,.nav a.active{color:var(--green);border-bottom-color:var(--green)}
+  .nav .cta-mini{display:inline-flex;align-items:center;gap:7px;background:var(--amber);color:#3a2a00;border-radius:8px;
+    padding:9px 16px;margin:8px 0;font-weight:700;border-bottom:none}
+  .nav .cta-mini:hover{background:var(--amber-dark)}
+  .burger{display:none;background:none;border:0;cursor:pointer;color:var(--green);padding:8px}
+
+  /* ---- HERO carousel (auto-scrolling banners) ---- */
+  .hero{position:relative;overflow:hidden}
+  .slides{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+  .slide{position:relative;min-width:100%;min-height:466px;display:flex;align-items:center;color:#fff;padding:64px 0;background:#11592c center/cover}
+  .slide .wrap{position:relative;z-index:2}
+  .slide .inner{max-width:600px}
+  .slide .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);padding:7px 15px;
+    border-radius:30px;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px}
+  .slide h2{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.03}
+  .slide .knl{font-size:clamp(15px,2.3vw,21px);color:#d2ecdb;font-weight:600;margin-top:8px}
+  .slide p{max-width:520px;color:#eef6f0;margin:18px 0 26px;font-size:16.5px}
+  .slide .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:10px;font-weight:700;
+    font-size:15px;cursor:pointer;border:2px solid transparent;transition:.15s;font-family:inherit}
+  .btn-primary{background:var(--amber);color:#3a2a00}.btn-primary:hover{background:var(--amber-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(255,255,255,.18);border:0;
+    color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:.18s}
+  .hero-arrow:hover{background:rgba(255,255,255,.34)}
+  .hero-arrow.prev{left:22px}.hero-arrow.next{right:22px}
+  .hero-arrow.next svg{transform:scaleX(-1)}
+  .hero-dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}
+  .hero-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;transition:.2s}
+  .hero-dots button.active{background:var(--amber);width:28px;border-radius:20px}
+  @media(max-width:760px){.hero-arrow{display:none}.slide{min-height:420px}}
+
+  /* prominent stats ribbon (overlaps hero) */
+  .hero-stats{position:relative;z-index:6;margin-top:-46px;margin-bottom:6px}
+  .stats-card{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+  .stat{padding:28px 22px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-size:36px;font-weight:800;color:var(--green-dark);line-height:1;letter-spacing:-.02em}
+  .stat span{display:block;margin:8px auto 0;max-width:150px;font-size:13.5px;color:var(--muted);font-weight:600;
+    line-height:1.3;text-wrap:balance;min-height:2.6em}
+  @media(max-width:680px){.stats-card{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:none}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
+
+  /* sections */
+  section.block{padding:70px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head .tag{color:var(--green);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .sec-head h3{font-size:clamp(30px,4.5vw,44px);margin-top:8px;letter-spacing:-.02em;font-weight:800}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:8px}
+
+  /* ---- Calendar of Events (row list, inline thumbnail) ---- */
+  .cal-bar{display:flex;justify-content:flex-end;margin-bottom:18px}
+  .cal-toggle{display:inline-flex;border:1px solid var(--line);border-radius:30px;padding:4px;gap:4px;background:#fff;box-shadow:var(--shadow)}
+  .cal-toggle button{border:0;background:transparent;padding:8px 20px;border-radius:30px;font-weight:700;font-size:14px;
+    color:var(--muted);cursor:pointer;font-family:inherit;transition:.18s}
+  .cal-toggle button.active{background:var(--green-dark);color:#fff}
+  .cal-list{border-top:2px solid var(--ink)}
+  .cal-row{display:grid;grid-template-columns:96px 112px 1.5fr 1fr 26px;gap:20px;align-items:center;
+    padding:20px 6px;border-bottom:1px solid var(--line);transition:padding .2s,background .2s}
+  .cal-row:hover{padding-left:14px;background:linear-gradient(90deg,var(--green-soft),transparent 65%)}
+  .cal-row.hidden{display:none}
+  .cal-when{order:1;font-size:13px;color:var(--muted);font-weight:600;line-height:1.45}
+  .cal-when b{display:block;color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .row-thumb{order:2;width:112px;height:76px;object-fit:cover;border-radius:10px;box-shadow:var(--shadow)}
+  .cal-main{order:3;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .cal-cat{align-self:flex-start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--green-dark);background:var(--green-soft);padding:4px 12px;border-radius:30px}
+  .cal-title{font-size:18px;font-weight:700;line-height:1.25;color:var(--ink);letter-spacing:-.01em}
+  .cal-row:hover .cal-title{color:var(--green-dark)}
+  .cal-desc{order:4;font-size:14px;color:var(--muted);line-height:1.55}
+  .cal-arrow{order:5;justify-self:end;color:var(--muted);width:22px;height:22px;transition:transform .2s,color .2s}
+  .cal-row:hover .cal-arrow{color:var(--amber-dark);transform:translateX(5px)}
+  .cal-more{text-align:center;padding:46px 0 0}
+  .btn-amber{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#3a2a00;border:0;
+    padding:15px 48px;border-radius:30px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  .btn-amber:hover{background:var(--amber-dark);transform:translateY(-1px)}
+
+  /* categories list */
+  .cat-list{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .cat-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:21px 2px;transition:padding .2s}
+  .cat-row .cat-name{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:13px;color:var(--ink)}
+  .cat-row .cat-name .ar{opacity:0;transform:translateX(-6px);transition:.2s;color:var(--green);stroke-width:2.4}
+  .cat-row:hover{padding-left:10px}
+  .cat-row:hover .cat-name{color:var(--green-dark)}
+  .cat-row:hover .cat-name .ar{opacity:1;transform:translateX(0)}
+  .cat-row .cat-meta{font-size:13px;color:var(--muted)}
+
+  /* footer */
+  footer{background:#10241a;color:#bcd0c4;padding:56px 0 26px;margin-top:10px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+  footer h5{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer a{font-size:14px;opacity:.85}footer a:hover{opacity:1;color:var(--amber)}
+  .foot-brand .row{display:flex;align-items:center;gap:12px}.foot-brand .row img{width:44px;height:44px;border-radius:8px}
+  .foot-brand p{font-size:14px;margin:12px 0;max-width:300px}
+  .social{display:flex;gap:10px;margin-top:16px}
+  .social a{width:40px;height:40px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#cfe0d4}
+  .social a:hover{background:var(--amber);color:#3a2a00}.social .ic{width:19px;height:19px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;display:flex;
+    justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.7}
+
+  @media(max-width:900px){
+    .gov-bar .links{display:none}.burger{display:block}
+    .nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:8px}
+    .nav ul.open{display:flex}.nav a{padding:14px;border-bottom:1px solid var(--line)}.nav .cta-mini{margin:8px;justify-content:center}
+    .cat-list,.foot-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .hero{padding:44px 0;min-height:0}.hero-card{max-width:none}
+    .cal-row{grid-template-columns:1fr;gap:10px;padding:22px 0}
+    .cal-row:hover{padding-left:0;background:none}
+    .cal-when{display:flex;gap:8px;align-items:baseline}.cal-when b{display:inline}
+    .row-thumb{width:100%;height:175px}
+    .cal-arrow{display:none}.cal-title{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><line x1="7" y1="15" x2="17" y2="15"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.6c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+</svg>
+
+<!-- global bar -->
+<div class="gov-bar"><div class="wrap">
+  <div class="links"><a href="#">University Home</a><a href="#">AgriPortal</a><a href="#">Notifications</a><a href="#">RTI</a><a href="#">NIRF</a><a href="#">NAAC-IQAC</a></div>
+  <div class="lang"><button class="active" id="enBtn">English</button><button id="knBtn">ಕನ್ನಡ</button></div>
+</div></div>
+
+<!-- header -->
+<header class="site"><div class="wrap">
+  <div class="brand">
+    <div class="logo"><img src="assets/km-logo.jpeg" alt="UAS Bangalore" /></div>
+    <div><h1>Scientific Events</h1><div class="sub">University of Agricultural Sciences, Bangalore <span class="kn">· ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಬೆಂಗಳೂರು</span></div></div>
+  </div>
+  <nav class="nav">
+    <ul id="menu">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#zones">Exhibitions</a></li>
+      <li><a href="index.html#stalls">Book a Stall</a></li>
+      <li><a href="index.html#schedule">Schedule</a></li>
+      <li><a href="index.html#resources">Downloads</a></li>
+      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#stalls" class="cta-mini">Book a Stall <svg class="ic"><use href="#i-ar"/></svg></a>
+    <button class="burger" id="burger" aria-label="Menu"><svg class="ic" style="width:26px;height:26px"><use href="#i-menu"/></svg></button>
+  </nav>
+</div></header>
+
+<!-- HERO: auto-scrolling carousel -->
+<section class="hero" id="heroCarousel">
+  <div class="slides" id="slides">
+
+    <div class="slide" style="background-image:linear-gradient(90deg,rgba(13,40,26,.80),rgba(13,40,26,.35) 70%),url('assets/stock-farmer.jpg')">
+      <div class="wrap"><div class="inner">
+        <span class="eyebrow"><svg class="ic"><use href="#i-flask"/></svg> Conferences · Seminars · Workshops · Science Week</span>
+        <h2>Scientific Events</h2>
+        <div class="knl">ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು · UAS Bangalore</div>
+        <p>Discover conferences, symposia, training programmes and flagship events advancing agricultural science — all in one place.</p>
+        <div class="cta"><a href="#calendar" class="btn btn-primary"><svg class="ic"><use href="#i-cal"/></svg> Browse events</a><a href="#categories" class="btn btn-ghost">Categories</a></div>
+      </div></div>
+    </div>
+
+    <div class="slide" style="background-image:linear-gradient(90deg,rgba(13,40,26,.80),rgba(13,40,26,.35) 70%),url('assets/stock-crop.jpg')">
+      <div class="wrap"><div class="inner">
+        <span class="eyebrow">Flagship</span>
+        <h2>Science Week 2026</h2>
+        <div class="knl">21–24 July 2026 · GKVK Campus</div>
+        <p>Lectures · posters · presentations</p>
+        <div class="cta"><a href="#" class="btn btn-primary">Register</a><a href="#calendar" class="btn btn-ghost">Browse events</a></div>
+      </div></div>
+    </div>
+
+    <div class="slide" style="background-image:linear-gradient(90deg,rgba(13,40,26,.80),rgba(13,40,26,.35) 70%),url('assets/stock-field.jpg')">
+      <div class="wrap"><div class="inner">
+        <span class="eyebrow">Flagship</span>
+        <h2>Krishimela 2026</h2>
+        <div class="knl">15–18 October 2026 · GKVK Campus</div>
+        <p>Flagship agricultural fair</p>
+        <div class="cta"><a href="index.html" class="btn btn-primary">More info</a><a href="#calendar" class="btn btn-ghost">Browse events</a></div>
+      </div></div>
+    </div>
+
+    <div class="slide" style="background-image:linear-gradient(90deg,rgba(13,40,26,.80),rgba(13,40,26,.35) 70%),url('assets/stock-tractor.jpg')">
+      <div class="wrap"><div class="inner">
+        <span class="eyebrow">Conference</span>
+        <h2>Agri Startup Conclave 2.0</h2>
+        <div class="knl">26 May 2026</div>
+        <p>Innovate, Sustain &amp; Scale · 2026</p>
+        <div class="cta"><a href="#" class="btn btn-primary">Register</a><a href="#calendar" class="btn btn-ghost">Browse events</a></div>
+      </div></div>
+    </div>
+
+  </div>
+  <button class="hero-arrow prev" id="heroPrev" aria-label="Previous"><svg class="ic" style="width:22px;height:22px"><use href="#i-chev"/></svg></button>
+  <button class="hero-arrow next" id="heroNext" aria-label="Next"><svg class="ic" style="width:22px;height:22px"><use href="#i-chev"/></svg></button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+<div class="hero-stats"><div class="wrap"><div class="stats-card">
+  <div class="stat"><b>8</b><span>Upcoming events</span></div>
+  <div class="stat"><b>8</b><span>Event categories</span></div>
+  <div class="stat"><b>2026</b><span>Science Week</span></div>
+  <div class="stat"><b>60</b><span>Years of legacy</span></div>
+</div></div></div>
+
+<!-- CALENDAR OF EVENTS -->
+<section class="block" id="calendar"><div class="wrap">
+  <div class="sec-head"><span class="tag">What's on</span><h3>Calendar of Events</h3>
+    <p style="max-width:none">From the flagship Krishimela fair to seminars, conclaves and important days through the year.</p></div>
+
+  <div class="cal-bar">
+    <div class="cal-toggle"><button class="active" data-w="upcoming">Upcoming</button><button data-w="past">Past</button></div>
+  </div>
+
+  <div class="cal-list" id="calList">
+
+    <!-- UPCOMING -->
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>14 May</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/ev-grad.jpg" alt="Graduates at convocation">
+      <div class="cal-main"><span class="cal-cat">Important Day</span><span class="cal-title">Convocation 2026</span></div>
+      <div class="cal-desc">Degree conferment ceremony</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>20 May</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/ev-bee.jpg" alt="Bee on a flower">
+      <div class="cal-main"><span class="cal-cat">Important Day</span><span class="cal-title">World Bee Day 2026</span></div>
+      <div class="cal-desc">Pollinators &amp; sustainable agriculture</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>23 May</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/stock-field.jpg" alt="Agricultural fields">
+      <div class="cal-main"><span class="cal-cat">Important Day</span><span class="cal-title">Walk with Agriculture Environment</span></div>
+      <div class="cal-desc">Environment awareness walk</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>26 May</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/ev-startup.jpg" alt="Startup founders meeting">
+      <div class="cal-main"><span class="cal-cat">Conference</span><span class="cal-title">Agri Startup Conclave 2.0</span></div>
+      <div class="cal-desc">Innovate, Sustain &amp; Scale · 2026</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>17–18 Jun</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/ev-seminar.jpg" alt="Academic seminar">
+      <div class="cal-main"><span class="cal-cat">Seminar</span><span class="cal-title">AERA Seminar 2026</span></div>
+      <div class="cal-desc">Agricultural economics research</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>21–24 Jul</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/ev-lab.jpg" alt="Research laboratory">
+      <div class="cal-main"><span class="cal-cat">Flagship</span><span class="cal-title">Science Week 2026</span></div>
+      <div class="cal-desc">Lectures · posters · presentations</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="index.html">
+      <div class="cal-when"><b>15–18 Oct</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/poster.jpg" alt="Krishimela poster">
+      <div class="cal-main"><span class="cal-cat">Flagship</span><span class="cal-title">Krishimela 2026</span></div>
+      <div class="cal-desc">Flagship agricultural fair</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row" data-when="upcoming" href="#">
+      <div class="cal-when"><b>Dates TBA</b><span>2026</span></div>
+      <img class="row-thumb" src="assets/ev-workshop.jpg" alt="Entrepreneurship workshop">
+      <div class="cal-main"><span class="cal-cat">Training</span><span class="cal-title">Innovative Startups in Agriculture</span></div>
+      <div class="cal-desc">Entrepreneurship programme</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <!-- PAST -->
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>Oct</b><span>2025</span></div>
+      <img class="row-thumb" src="assets/ev-conference.jpg" alt="University ceremony">
+      <div class="cal-main"><span class="cal-cat">Important Day</span><span class="cal-title">60th Foundation Day 2025</span></div>
+      <div class="cal-desc">University anniversary celebration</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>20–21 Nov</b><span>2025</span></div>
+      <img class="row-thumb" src="assets/ev-lab.jpg" alt="Microscope research">
+      <div class="cal-main"><span class="cal-cat">Seminar</span><span class="cal-title">National Symposium in Acarology 2025</span></div>
+      <div class="cal-desc">Study of mites &amp; ticks</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>2025</b></div>
+      <img class="row-thumb" src="assets/ev-seminar.jpg" alt="Conference hall">
+      <div class="cal-main"><span class="cal-cat">Conference</span><span class="cal-title">National Conference — CHANAS</span></div>
+      <div class="cal-desc">National conference</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>2025</b></div>
+      <img class="row-thumb" src="assets/stock-crop.jpg" alt="Crop field">
+      <div class="cal-main"><span class="cal-cat">Conference</span><span class="cal-title">CropGeneBreed 2025</span></div>
+      <div class="cal-desc">Crop genetics &amp; breeding</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>2025</b></div>
+      <img class="row-thumb" src="assets/ev-water.jpg" alt="Freshwater">
+      <div class="cal-main"><span class="cal-cat">Training</span><span class="cal-title">Freshwater Pearl Culture Training</span></div>
+      <div class="cal-desc">Hands-on training programme</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>29 Oct</b><span>2024</span></div>
+      <img class="row-thumb" src="assets/stock-farmer.jpg" alt="Farmer in field">
+      <div class="cal-main"><span class="cal-cat">Workshop</span><span class="cal-title">Workshop on Root Grub Management</span></div>
+      <div class="cal-desc">Pest management workshop</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>4–29 Nov</b><span>2024</span></div>
+      <img class="row-thumb" src="assets/ev-baking.jpg" alt="Freshly baked bread">
+      <div class="cal-main"><span class="cal-cat">Training</span><span class="cal-title">4-Week Baking Course</span></div>
+      <div class="cal-desc">4-week skill course</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>1 Oct</b><span>2024</span></div>
+      <img class="row-thumb" src="assets/ev-conference.jpg" alt="Foundation day ceremony">
+      <div class="cal-main"><span class="cal-cat">Important Day</span><span class="cal-title">59th Foundation Day 2024</span></div>
+      <div class="cal-desc">University anniversary celebration</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>6 Jul</b><span>2024</span></div>
+      <img class="row-thumb" src="assets/ev-conference.jpg" alt="Commemorative gathering">
+      <div class="cal-main"><span class="cal-cat">Important Day</span><span class="cal-title">Kempegowda Jayanthi</span></div>
+      <div class="cal-desc">Commemoration of city's founder</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+    <a class="cal-row hidden" data-when="past" href="#">
+      <div class="cal-when"><b>2024</b></div>
+      <img class="row-thumb" src="assets/ev-startup.jpg" alt="Presentation session">
+      <div class="cal-main"><span class="cal-cat">Flagship</span><span class="cal-title">Science Week 2024 · ConSept 2024</span></div>
+      <div class="cal-desc">Annual research week</div>
+      <svg class="cal-arrow"><use href="#i-ar"/></svg>
+    </a>
+
+  </div>
+
+  <div class="cal-more"><button class="btn-amber" id="viewAll">View all events <svg class="ic"><use href="#i-ar"/></svg></button></div>
+</div></section>
+
+<!-- CATEGORIES -->
+<section class="block" id="categories" style="background:var(--white);padding-top:60px"><div class="wrap">
+  <div class="sec-head"><span class="tag">Browse by type</span><h3>Event categories</h3>
+    <p>Explore the full archive across recurring programme tracks.</p></div>
+  <div class="cat-list">
+    <a class="cat-row" href="#"><span class="cat-name">Science Week <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">7 editions · 2020–2026</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Conferences <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">National &amp; international</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Virtual Courses <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">Online learning</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Winter Schools <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">Agri-startups</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Training (NTPEDP) <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">Entrepreneurship</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Biotech — BTFP <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">Trends &amp; prospects</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Important Days <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">Commemorations</span></a>
+    <a class="cat-row" href="#"><span class="cat-name">Foundation Day <svg class="ic ar"><use href="#i-ar"/></svg></span><span class="cat-meta">Annual anniversary</span></a>
+  </div>
+</div></section>
+
+<!-- footer -->
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="row"><img src="assets/uas-logo.png" alt="UAS Bangalore" /><h5 style="margin:0;font-size:18px;letter-spacing:0;text-transform:none">UAS Bangalore</h5></div>
+      <p>University of Agricultural Sciences, GKVK, Bengaluru – 560065.</p>
+      <div class="social">
+        <a href="#" title="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
+        <a href="#" title="Twitter / X"><svg class="ic"><use href="#i-x"/></svg></a>
+        <a href="#" title="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a>
+        <a href="#" title="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a>
+        <a href="#" title="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
+        <a href="#" title="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+      </div>
+    </div>
+    <div><h5>Events</h5><ul><li><a href="#calendar">Upcoming events</a></li><li><a href="#calendar">Past events</a></li><li><a href="#categories">Categories</a></li><li><a href="index.html">Krishimela 2025</a></li></ul></div>
+    <div><h5>University</h5><ul><li><a href="#">About</a></li><li><a href="#">Research</a></li><li><a href="#">Academics</a></li><li><a href="#">Extension</a></li></ul></div>
+    <div><h5>Quick Links</h5><ul><li><a href="#">Notifications</a></li><li><a href="#">RTI</a></li><li><a href="#">NIRF</a></li><li><a href="#">NAAC-IQAC</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2025 University of Agricultural Sciences, Bangalore. All rights reserved.</span><span>Scientific Events · ವೈಜ್ಞಾನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು</span></div>
+</div></footer>
+
+<script>
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  if(burger) burger.addEventListener('click',function(){menu.classList.toggle('open');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
+
+  // hero carousel
+  (function(){
+    var track=document.getElementById('slides');
+    if(!track) return;
+    var slides=track.children, n=slides.length, idx=0, timer;
+    var dots=document.getElementById('heroDots');
+    for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');if(i===0)b.className='active';
+      b.addEventListener('click',function(){go(i);reset();});dots.appendChild(b);})(i);}
+    function go(i){idx=(i+n)%n;track.style.transform='translateX(-'+(idx*100)+'%)';
+      var ds=dots.children;for(var k=0;k<ds.length;k++)ds[k].classList.toggle('active',k===idx);}
+    function reset(){clearInterval(timer);timer=setInterval(function(){go(idx+1);},5500);}
+    document.getElementById('heroPrev').addEventListener('click',function(){go(idx-1);reset();});
+    document.getElementById('heroNext').addEventListener('click',function(){go(idx+1);reset();});
+    var hero=document.getElementById('heroCarousel');
+    hero.addEventListener('mouseenter',function(){clearInterval(timer);});
+    hero.addEventListener('mouseleave',reset);
+    reset();
+  })();
+
+  var rows=[].slice.call(document.querySelectorAll('.cal-row'));
+  var tog=[].slice.call(document.querySelectorAll('.cal-toggle button'));
+  var viewAll=document.getElementById('viewAll');
+  function show(which){
+    tog.forEach(function(b){b.classList.toggle('active',b.dataset.w===which);});
+    rows.forEach(function(r){r.classList.toggle('hidden', which!=='all' && r.dataset.when!==which);});
+  }
+  tog.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.w);});});
+  if(viewAll) viewAll.addEventListener('click',function(){show('all');});
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

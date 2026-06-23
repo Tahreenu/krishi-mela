@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Krishimela 2025 — UAS Bangalore | Redesign</title>
+<style>
+  :root{
+    --green:#1b7a3d;--green-dark:#11592c;--green-soft:#e8f4ec;
+    --amber:#f5a623;--amber-dark:#d98a09;
+    --ink:#1d2b22;--muted:#5d6b62;--line:#edf1ef;--bg:#f8faf9;--white:#fff;
+    --radius:16px;--shadow:0 1px 2px rgba(17,89,44,.04),0 4px 16px rgba(17,89,44,.05);--shadow-lg:0 12px 36px rgba(17,89,44,.10);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Kannada",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .kn{font-size:.86em;color:var(--muted);font-weight:500}
+
+  /* outline icon base */
+  .ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex:none}
+
+  /* ---------- Slim global bar ---------- */
+  .gov-bar{background:var(--green-dark);color:#dceee2;font-size:13px}
+  .gov-bar .wrap{display:flex;align-items:center;justify-content:space-between;height:38px;gap:16px}
+  .gov-bar .links{display:flex;gap:18px;flex-wrap:wrap}
+  .gov-bar a{opacity:.9}.gov-bar a:hover{opacity:1;text-decoration:underline}
+  .gov-bar .lang button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;
+    padding:3px 10px;border-radius:20px;cursor:pointer;font-size:12px}
+  .gov-bar .lang button.active{background:var(--amber);border-color:var(--amber);color:#3a2a00;font-weight:600}
+
+  /* ---------- Header / sub-nav ---------- */
+  header.site{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .brand{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand .logo{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--green-soft)}
+  .brand .logo img{width:100%;height:100%;object-fit:cover}
+  .brand h1{font-size:18px;line-height:1.2}
+  .brand .sub{font-size:12.5px;color:var(--muted)}
+  .nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+  .nav ul{display:flex;list-style:none;gap:4px}
+  .nav a{display:block;padding:13px 14px;font-weight:600;font-size:14.5px;border-bottom:3px solid transparent}
+  .nav a:hover{color:var(--green);border-bottom-color:var(--green-soft)}
+  .nav .cta-mini{display:inline-flex;align-items:center;gap:7px;background:var(--amber);color:#3a2a00;border-radius:8px;
+    padding:9px 16px;margin:8px 0;font-weight:700;border-bottom:none}
+  .nav .cta-mini:hover{background:var(--amber-dark)}
+  .burger{display:none;background:none;border:0;cursor:pointer;color:var(--green);padding:8px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;color:#fff;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     linear-gradient(115deg,rgba(13,64,33,.94) 0%,rgba(17,89,44,.82) 45%,rgba(27,122,61,.55) 100%),
+     url("assets/stock-field.jpg") center/cover;z-index:-1}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:center;padding:64px 20px 84px}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);
+    padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:.03em;margin-bottom:20px}
+  .hero h2{font-size:clamp(36px,6vw,62px);line-height:1.03;font-weight:800;letter-spacing:-.02em}
+  .hero .kn-title{font-size:clamp(20px,3.5vw,30px);color:#d2ecdb;font-weight:600;margin-top:10px}
+  .hero p.lead{max-width:540px;margin:20px 0 30px;color:#e6f2ea;font-size:17px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-art{justify-self:center}
+  .hero-art img{width:260px;border-radius:12px;box-shadow:var(--shadow-lg);transform:rotate(2.5deg);
+    border:6px solid #fff}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:10px;font-weight:700;
+    font-size:15.5px;cursor:pointer;border:2px solid transparent;transition:.15s}
+  .btn-primary{background:var(--amber);color:#3a2a00}
+  .btn-primary:hover{background:var(--amber-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+  /* ---------- Quick facts ---------- */
+  .facts{margin-top:-44px;position:relative;z-index:5}
+  .facts .grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+  .fact{padding:22px;display:flex;gap:14px;align-items:flex-start;border-right:1px solid var(--line)}
+  .fact:last-child{border-right:none}
+  .fact .ic{width:25px;height:25px;stroke:var(--green)}
+  .fact .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .fact .val{font-weight:700;font-size:15.5px;margin-top:2px}
+  .fact .val small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:80px 0}
+  .sec-head{margin-bottom:40px}
+  .sec-head .tag{color:var(--green);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .sec-head h3{font-size:30px;margin-top:6px;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:8px}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .about-img{position:relative}
+  .about-img img{width:100%;height:340px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+  .about-img .badge{position:absolute;bottom:-18px;left:-18px;background:#fff;border-radius:12px;padding:14px 18px;
+    box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px}
+  .about-img .badge .logo{width:46px;height:46px;border-radius:8px;overflow:hidden}
+  .about-img .badge b{display:block;color:var(--green-dark);font-size:15px}
+  .about-img .badge span{font-size:12px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+  .stat-card{background:var(--green-soft);border-radius:var(--radius);padding:22px;text-align:center}
+  .stat-card b{display:block;font-size:32px;color:var(--green-dark);line-height:1}
+  .stat-card span{font-size:13.5px;color:var(--muted)}
+
+  /* Zones */
+  .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .zone{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .zone .ph{height:170px;overflow:hidden}
+  .zone .ph img{width:100%;height:100%;object-fit:cover;transition:.4s}
+  .zone:hover .ph img{transform:scale(1.06)}
+  .zone .body{padding:20px}
+  .zone h4{font-size:18px;display:flex;align-items:center;gap:8px}
+  .zone p{color:var(--muted);font-size:13.5px;margin:6px 0 12px}
+  .zone .coord{font-size:13px;display:flex;align-items:center;gap:8px;color:var(--green-dark);font-weight:600}
+
+  /* Booking */
+  .booking{position:relative;color:#fff;border-radius:20px;overflow:hidden;
+    padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .booking::before{content:"";position:absolute;inset:0;z-index:-1;background:
+     linear-gradient(160deg,rgba(13,64,33,.96),rgba(27,122,61,.9)),url("assets/stock-tractor.jpg") center/cover}
+  .booking h3{font-size:28px}
+  .booking>div>.tag{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .booking p{color:#dcefe3;margin:12px 0 0}
+  .booking .perks{list-style:none;display:grid;gap:11px;margin-top:20px}
+  .booking .perks li{display:flex;gap:10px;font-size:15px;color:#eaf6ee;align-items:flex-start}
+  .booking .perks .ic{stroke:var(--amber);margin-top:2px}
+  .form-card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:26px}
+  .form-card h4{font-size:18px;margin-bottom:4px}
+  .form-card .muted{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14.5px;font-family:inherit}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--green)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-card .alt{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+  .form-card .alt a{color:var(--green);font-weight:600;text-decoration:underline}
+
+  /* Resources */
+  .res-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .res-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .res-card h4{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:4px}
+  .res-card .pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:auto}
+  .pill-ex{background:var(--amber);color:#3a2a00}.pill-vis{background:var(--green-soft);color:var(--green-dark)}
+  .res-card>p{color:var(--muted);font-size:13.5px;margin-bottom:10px}
+  .dl{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--line)}
+  .dl .ft{flex:none;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:10.5px;font-weight:800;overflow:hidden}
+  .ft.pdf{background:#fcebea;color:#d64545}.ft.jpg{background:#f1ecfb;color:#7a59c2}.ft.web{background:var(--green-soft);color:var(--green-dark)}
+  .ft.thumb{background:none}.ft.thumb img{width:100%;height:100%;object-fit:cover}
+  .dl .meta{flex:1}.dl .meta b{font-size:14.5px;display:block}.dl .meta small{color:var(--muted);font-size:12px}
+  .dl .go{color:var(--green);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:5px}
+  .dl:hover .go{text-decoration:underline}
+
+  /* Schedule */
+  .sched-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .sched-tabs button{padding:11px 20px;border-radius:30px;border:1.5px solid var(--line);background:#fff;
+    cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
+  .sched-tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+  .sched-panel{display:none;grid-template-columns:1.4fr 1fr;gap:30px}
+  .sched-panel.active{display:grid}
+  .timeline{list-style:none}
+  .timeline li{display:flex;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .timeline .t{font-weight:700;color:var(--green-dark);min-width:96px}
+  .live-box{background:var(--ink);border-radius:var(--radius);padding:24px;color:#fff;align-self:start}
+  .live-box .dot{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#ff7a7a;text-transform:uppercase}
+  .live-box .dot::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4d4d;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .live-screen{margin:14px 0;aspect-ratio:16/9;border-radius:10px;display:grid;place-items:center;color:#cfe;
+    background:linear-gradient(135deg,rgba(27,122,61,.4),rgba(0,0,0,.6)),url("assets/stock-field.jpg") center/cover}
+  .live-screen .ic{width:46px;height:46px;stroke:#fff}
+  .live-box .btn{width:100%;justify-content:center;margin-top:6px}
+
+  /* Contacts */
+  .contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .contact-card .role{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--green);
+    background:var(--green-soft);display:inline-block;padding:4px 11px;border-radius:20px;margin-bottom:12px}
+  .contact-card h4{font-size:17px}
+  .contact-card .desig{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+  .contact-card a{display:flex;align-items:center;gap:10px;font-size:14px;padding:5px 0}
+  .contact-card a:hover{color:var(--green)}
+  .contact-card .ic{stroke:var(--green)}
+  .gen-contact{margin-top:26px;background:var(--green-soft);border-radius:var(--radius);padding:18px 24px;
+    display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .gen-contact b{color:var(--green-dark)}
+  .gen-contact a{color:var(--green-dark);text-decoration:underline}
+
+  /* Footer */
+  footer{background:#10241a;color:#bcd0c4;padding:56px 0 26px;margin-top:20px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+  footer h5{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px}
+  footer ul{list-style:none;display:grid;gap:9px}
+  footer a{font-size:14px;opacity:.85}footer a:hover{opacity:1;color:var(--amber)}
+  .foot-brand .row{display:flex;align-items:center;gap:12px}
+  .foot-brand .row img{width:44px;height:44px;border-radius:8px}
+  .foot-brand p{font-size:14px;margin:12px 0;max-width:300px}
+  .social{display:flex;gap:10px;margin-top:16px}
+  .social a{width:40px;height:40px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#cfe0d4}
+  .social a:hover{background:var(--amber);color:#3a2a00}
+  .social .ic{width:19px;height:19px}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.7}
+
+  @media(max-width:900px){
+    .gov-bar .links{display:none}
+    .burger{display:block}
+    .nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:8px}
+    .nav ul.open{display:flex}
+    .nav a{padding:14px;border-bottom:1px solid var(--line)}.nav .cta-mini{margin:8px;justify-content:center}
+    .hero .wrap{grid-template-columns:1fr;padding:48px 20px 80px}
+    .hero-art{display:none}
+    .facts .grid{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:none}.fact{border-bottom:1px solid var(--line)}
+    .about,.booking,.res-cols,.contacts,.zones,.sched-panel.active,.foot-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .booking{padding:30px}.about-img .badge{left:0}
+  }
+  @media(max-width:520px){.facts .grid{grid-template-columns:1fr}.fact{border-right:none}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ===== OUTLINE ICON SPRITE (Feather-style) ===== -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.6c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+</svg>
+<script>function icon(id,cls){return '<svg class="ic '+(cls||'')+'"><use href="#'+id+'"/></svg>'}</script>
+
+<!-- ===== GLOBAL BAR ===== -->
+<div class="gov-bar">
+  <div class="wrap">
+    <div class="links">
+      <a href="#">University Home</a><a href="#">AgriPortal</a><a href="#">Notifications</a>
+      <a href="#">RTI</a><a href="#">NIRF</a><a href="#">NAAC-IQAC</a>
+    </div>
+    <div class="lang"><button class="active" id="enBtn">English</button><button id="knBtn">ಕನ್ನಡ</button></div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><img src="assets/km-logo.jpeg" alt="Krishimela 2025 logo" /></div>
+      <div>
+        <h1>Krishimela 2025</h1>
+        <div class="sub">University of Agricultural Sciences, Bangalore <span class="kn">· ಕೃಷಿ ವಿಶ್ವವಿದ್ಯಾಲಯ, ಬೆಂಗಳೂರು</span></div>
+      </div>
+    </div>
+    <nav class="nav">
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#zones">Exhibitions</a></li>
+        <li><a href="#stalls">Book a Stall</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#resources">Downloads</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#stalls" class="cta-mini">Book a Stall <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Menu"><svg class="ic" style="width:26px;height:26px"><use href="#i-menu"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><svg class="ic"><use href="#i-leaf"/></svg> Flagship Agricultural Fair · 50+ Years</span>
+      <h2>Krishimela 2025</h2>
+      <div class="kn-title">ಕೃಷಿಮೇಳ — 13–16 ನವೆಂಬರ್ 2025</div>
+      <p class="lead">Four days of agricultural innovation, technology, livestock & farmer engagement — hosted at the GKVK Campus, Bengaluru. Open to farmers, exhibitors, students and the public.</p>
+      <div class="hero-cta">
+        <a href="#stalls" class="btn btn-primary"><svg class="ic"><use href="#i-bag"/></svg> Book Your Stall</a>
+        <a href="#about" class="btn btn-ghost"><svg class="ic"><use href="#i-info"/></svg> Visitor Information</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="assets/poster.jpg" alt="Krishimela 2025 official poster" /></div>
+  </div>
+</section>
+
+<!-- ===== QUICK FACTS ===== -->
+<div class="facts">
+  <div class="wrap">
+    <div class="grid">
+      <div class="fact"><svg class="ic"><use href="#i-cal"/></svg><div><div class="lbl">Dates</div><div class="val">Nov 13–16, 2025<small>Thursday – Sunday</small></div></div></div>
+      <div class="fact"><svg class="ic"><use href="#i-pin"/></svg><div><div class="lbl">Venue</div><div class="val">GKVK Campus<small>Bengaluru – 560065</small></div></div></div>
+      <div class="fact"><svg class="ic"><use href="#i-ticket"/></svg><div><div class="lbl">Entry</div><div class="val">Free for visitors<small>Stalls require booking</small></div></div></div>
+      <div class="fact"><svg class="ic"><use href="#i-mic"/></svg><div><div class="lbl">Press Meet</div><div class="val">7 Nov 2025<small>11:00 AM</small></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <div class="sec-head">
+          <span class="tag">About the Mela</span>
+          <h3>India's largest farmer-focused agri exhibition</h3>
+          <p class="kn">ಕೃಷಿಮೇಳ — ರೈತರಿಗಾಗಿ ಕೃಷಿ ತಂತ್ರಜ್ಞಾನ, ಎಂಜಿನಿಯರಿಂಗ್ ಮತ್ತು ಪಶುವಿಜ್ಞಾನ ಪ್ರದರ್ಶನ.</p>
+        </div>
+        <p>Krishimela brings together three major exhibitions under one event — the <b>Agricultural Exhibition</b>, the <b>Agricultural Engineering Exhibition</b>, and the <b>Animal Sciences Exhibition</b> — alongside the release of new crop varieties & technologies, farmer award ceremonies, live demonstrations and a marketplace of agri-businesses.</p>
+        <p style="margin-top:14px">Each year it draws lakhs of farmers, students and industry partners to the GKVK campus for knowledge exchange and direct access to the latest in agriculture.</p>
+      </div>
+      <div class="about-img">
+        <img src="assets/stock-farmer.jpg" alt="Farmer in the field" />
+        <div class="badge"><div class="logo"><img src="assets/km-logo.jpeg" alt="" /></div><div><b>50+ years</b><span>of serving farmers</span></div></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><b>3</b><span>Exhibition zones</span></div>
+      <div class="stat-card"><b>4</b><span>Days of programming</span></div>
+      <div class="stat-card"><b>10L+</b><span>Expected footfall</span></div>
+      <div class="stat-card"><b>500+</b><span>Stalls & exhibits</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ZONES ===== -->
+<section class="block" id="zones" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Three Exhibitions</span>
+      <h3>Explore the zones</h3>
+      <p>Each zone is curated by a dedicated faculty coordinator — jump straight to the right contact below.</p>
+    </div>
+    <div class="zones">
+      <div class="zone">
+        <div class="ph"><img src="assets/stock-crop.jpg" alt="Crops" /></div>
+        <div class="body">
+          <h4><svg class="ic" style="stroke:var(--green)"><use href="#i-leaf"/></svg> Agricultural Exhibition</h4>
+          <p>New crop varieties, technologies, organic & sustainable farming practices.</p>
+          <div class="coord"><svg class="ic"><use href="#i-users"/></svg> Dr. R. Narayana Reddy</div>
+        </div>
+      </div>
+      <div class="zone">
+        <div class="ph"><img src="assets/stock-tractor.jpg" alt="Farm machinery" /></div>
+        <div class="body">
+          <h4><svg class="ic" style="stroke:var(--green)"><use href="#i-layers"/></svg> Agricultural Engineering</h4>
+          <p>Farm mechanisation, implements, irrigation and processing technology.</p>
+          <div class="coord"><svg class="ic"><use href="#i-users"/></svg> Dr. K. S. Rajashekarappa</div>
+        </div>
+      </div>
+      <div class="zone">
+        <div class="ph"><img src="assets/stock-cattle.jpg" alt="Cattle" /></div>
+        <div class="body">
+          <h4><svg class="ic" style="stroke:var(--green)"><use href="#i-users"/></svg> Animal Sciences</h4>
+          <p>Livestock, dairy, poultry and veterinary science demonstrations.</p>
+          <div class="coord"><svg class="ic"><use href="#i-users"/></svg> Dr. G. Ananda Manegar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section class="block" id="stalls" style="padding-top:10px">
+  <div class="wrap">
+    <div class="booking">
+      <div>
+        <span class="tag">Exhibitors</span>
+        <h3>Book your exhibition stall</h3>
+        <p>Reserve your space across any of the three exhibition zones. Submit the quick enquiry and our coordinators will confirm availability and pricing.</p>
+        <ul class="perks">
+          <li><svg class="ic"><use href="#i-check"/></svg> Choose Agriculture, Engineering or Animal Sciences zones</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> High-footfall positioning across 4 days</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Direct access to thousands of farmers & buyers</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h4>Stall Booking Enquiry</h4>
+        <div class="muted">Takes under a minute · or download the full form below</div>
+        <form onsubmit="event.preventDefault();this.style.display='none';document.getElementById('ok').style.display='block';">
+          <div class="field"><label>Organisation / Name</label><input required placeholder="Your name or company" /></div>
+          <div class="form-row">
+            <div class="field"><label>Phone</label><input required placeholder="Mobile number" /></div>
+            <div class="field"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+          </div>
+          <div class="field"><label>Exhibition Zone</label>
+            <select><option>Agricultural Exhibition</option><option>Agricultural Engineering Exhibition</option><option>Animal Sciences Exhibition</option></select>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Submit Enquiry <svg class="ic"><use href="#i-arrow"/></svg></button>
+          <div class="alt">Prefer the official form? <a href="#resources">Download Stall Booking Form (PDF)</a></div>
+        </form>
+        <div id="ok" style="display:none;text-align:center;padding:24px 0">
+          <svg class="ic" style="width:44px;height:44px;stroke:var(--green)"><use href="#i-check"/></svg>
+          <h4 style="margin-top:8px">Enquiry received</h4>
+          <p class="muted">A coordinator will reach out shortly. (Demo form)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+<section class="block" id="resources" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Downloads</span>
+      <h3>Everything you need, in one place</h3>
+      <p>Grouped by who needs it — with file type and date so you always grab the current 2025 version.</p>
+    </div>
+    <div class="res-cols">
+      <div class="res-card">
+        <h4>For Exhibitors <span class="pill pill-ex">Exhibitors</span></h4>
+        <p>Booking, committee structure and event identity assets.</p>
+        <a class="dl" href="#"><span class="ft thumb"><img src="assets/stall-form.jpg" alt=""></span><span class="meta"><b>Stall Booking Form</b><small>Reserve your exhibition space · 2025</small></span><span class="go">Open <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a class="dl" href="#"><span class="ft pdf">PDF</span><span class="meta"><b>Committees Constitution</b><small>Organising committee details · 2025</small></span><span class="go">Get <svg class="ic"><use href="#i-download"/></svg></span></a>
+        <a class="dl" href="#"><span class="ft thumb"><img src="assets/km-logo.jpeg" alt=""></span><span class="meta"><b>Krishimela Logo</b><small>Official event logo · high-res JPG</small></span><span class="go">Get <svg class="ic"><use href="#i-download"/></svg></span></a>
+        <a class="dl" href="#"><span class="ft pdf">PDF</span><span class="meta"><b>Varieties &amp; Technologies for Release</b><small>New crop varieties &amp; tech · 2025</small></span><span class="go">Get <svg class="ic"><use href="#i-download"/></svg></span></a>
+      </div>
+      <div class="res-card">
+        <h4>For Visitors &amp; Farmers <span class="pill pill-vis">Visitors</span></h4>
+        <p>Posters, programme and farmer award information.</p>
+        <a class="dl" href="#"><span class="ft thumb"><img src="assets/poster.jpg" alt=""></span><span class="meta"><b>Event Poster</b><small>Print &amp; share · 2025</small></span><span class="go">Get <svg class="ic"><use href="#i-download"/></svg></span></a>
+        <a class="dl" href="#"><span class="ft thumb"><img src="assets/pamphlet-1.jpg" alt=""></span><span class="meta"><b>Pamphlet / Programme</b><small>Schedule &amp; highlights · 2025</small></span><span class="go">Get <svg class="ic"><use href="#i-download"/></svg></span></a>
+        <a class="dl" href="#"><span class="ft pdf">PDF</span><span class="meta"><b>Farmers Awards Notification</b><small>Award categories &amp; nominees · 2025</small></span><span class="go">Get <svg class="ic"><use href="#i-download"/></svg></span></a>
+        <a class="dl" href="#"><span class="ft web">LINK</span><span class="meta"><b>Press Meet Invitation</b><small>7 Nov 2025 · 11:00 AM</small></span><span class="go">View <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section class="block" id="schedule">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Programme &amp; Live</span>
+      <h3>Four days, day-by-day</h3>
+      <p>Pick a day to see the programme and watch the live stream. <span class="kn">ನೇರ ಪ್ರಸಾರ.</span></p>
+    </div>
+    <div class="sched-tabs" id="schedTabs">
+      <button class="active" data-day="0">Thu · Nov 13</button>
+      <button data-day="1">Fri · Nov 14</button>
+      <button data-day="2">Sat · Nov 15</button>
+      <button data-day="3">Sun · Nov 16</button>
+    </div>
+    <div class="sched-panel active" data-day="0" id="live">
+      <ul class="timeline">
+        <li><span class="t">10:00 AM</span><span>Inauguration &amp; opening ceremony</span></li>
+        <li><span class="t">11:30 AM</span><span>Release of new crop varieties &amp; technologies</span></li>
+        <li><span class="t">02:00 PM</span><span>Agricultural Exhibition zone walkthrough</span></li>
+        <li><span class="t">04:00 PM</span><span>Farmer interaction session</span></li>
+      </ul>
+      <div class="live-box"><span class="dot">Live · Day 1</span><div class="live-screen"><svg class="ic"><use href="#i-play"/></svg></div><a class="btn btn-primary" href="#"><svg class="ic"><use href="#i-yt"/></svg> Watch on YouTube</a></div>
+    </div>
+    <div class="sched-panel" data-day="1">
+      <ul class="timeline">
+        <li><span class="t">10:00 AM</span><span>Agricultural Engineering Exhibition demos</span></li>
+        <li><span class="t">12:00 PM</span><span>Farm mechanisation showcase</span></li>
+        <li><span class="t">03:00 PM</span><span>Technical seminar for farmers</span></li>
+      </ul>
+      <div class="live-box"><span class="dot">Live · Day 2</span><div class="live-screen"><svg class="ic"><use href="#i-play"/></svg></div><a class="btn btn-primary" href="#"><svg class="ic"><use href="#i-yt"/></svg> Watch on YouTube</a></div>
+    </div>
+    <div class="sched-panel" data-day="2">
+      <ul class="timeline">
+        <li><span class="t">10:00 AM</span><span>Animal Sciences Exhibition &amp; livestock show</span></li>
+        <li><span class="t">12:30 PM</span><span>Dairy &amp; poultry demonstrations</span></li>
+        <li><span class="t">04:00 PM</span><span>Cultural programme</span></li>
+      </ul>
+      <div class="live-box"><span class="dot">Live · Day 3</span><div class="live-screen"><svg class="ic"><use href="#i-play"/></svg></div><a class="btn btn-primary" href="#"><svg class="ic"><use href="#i-yt"/></svg> Watch on YouTube</a></div>
+    </div>
+    <div class="sched-panel" data-day="3">
+      <ul class="timeline">
+        <li><span class="t">10:30 AM</span><span>Farmers Awards ceremony</span></li>
+        <li><span class="t">01:00 PM</span><span>Valedictory &amp; closing</span></li>
+        <li><span class="t">03:00 PM</span><span>Open exhibition (final day)</span></li>
+      </ul>
+      <div class="live-box"><span class="dot">Live · Day 4</span><div class="live-screen"><svg class="ic"><use href="#i-play"/></svg></div><a class="btn btn-primary" href="#"><svg class="ic"><use href="#i-yt"/></svg> Watch on YouTube</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="block" id="contact" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Coordinators</span>
+      <h3>Talk to the right person</h3>
+      <p>Each exhibition zone has a dedicated coordinator for stall booking &amp; enquiries.</p>
+    </div>
+    <div class="contacts">
+      <div class="contact-card">
+        <span class="role">Agricultural Exhibition</span>
+        <h4>Dr. R. Narayana Reddy</h4><div class="desig">Professor</div>
+        <a href="tel:09901488773"><svg class="ic"><use href="#i-mobile"/></svg> 099014 88773</a>
+        <a href="tel:08023638883"><svg class="ic"><use href="#i-phone"/></svg> 080-23638883 · Extn. 403</a>
+        <a href="mailto:thoopalli@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> thoopalli@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="role">Agricultural Engineering</span>
+        <h4>Dr. K. S. Rajashekarappa</h4><div class="desig">Special Officer</div>
+        <a href="tel:09448668801"><svg class="ic"><use href="#i-mobile"/></svg> 094486 68801</a>
+        <a href="tel:08023330153"><svg class="ic"><use href="#i-phone"/></svg> 080-23330153 · Extn. 335</a>
+        <a href="mailto:specialofficercoae@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> specialofficercoae@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="role">Animal Sciences</span>
+        <h4>Dr. G. Ananda Manegar</h4><div class="desig">Professor &amp; Head</div>
+        <a href="tel:09972201347"><svg class="ic"><use href="#i-mobile"/></svg> 099722 01347</a>
+        <a href="tel:08023330153"><svg class="ic"><use href="#i-phone"/></svg> 080-23330153 · Extn. 327</a>
+        <a href="mailto:dranandamanegar@gmail.com"><svg class="ic"><use href="#i-mail"/></svg> dranandamanegar@gmail.com</a>
+      </div>
+    </div>
+    <div class="gen-contact">
+      <div><b>General enquiries:</b> 080-23638883 / 23330153, Extn. 401</div>
+      <div><b>Email:</b> <a href="mailto:deuasbangalore@gmail.com">deuasbangalore@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="row"><img src="assets/uas-logo.png" alt="UAS Bangalore" /><h5 style="margin:0;font-size:18px;letter-spacing:0;text-transform:none">UAS Bangalore</h5></div>
+        <p>University of Agricultural Sciences, GKVK, Bengaluru – 560065. Host of Krishimela 2025.</p>
+        <div class="social">
+          <a href="#" title="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a>
+          <a href="#" title="Twitter / X"><svg class="ic"><use href="#i-x"/></svg></a>
+          <a href="#" title="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a>
+          <a href="#" title="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a>
+          <a href="#" title="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
+          <a href="#" title="WhatsApp Channel"><svg class="ic"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h5>University</h5><ul><li><a href="#">Home</a></li><li><a href="#">Admissions</a></li><li><a href="#">Colleges</a></li><li><a href="#">Academics</a></li><li><a href="#">Research</a></li><li><a href="#">Extension</a></li></ul></div>
+      <div><h5>Portals</h5><ul><li><a href="#">AgriPortal</a></li><li><a href="#">Alumni Portal</a></li><li><a href="#">Study in India</a></li><li><a href="#">UGAM Portal</a></li><li><a href="#">OTES System</a></li><li><a href="#">Library &amp; Publications</a></li></ul></div>
+      <div><h5>Quick Links</h5><ul><li><a href="#">Notifications</a></li><li><a href="#">RTI</a></li><li><a href="#">NIRF</a></li><li><a href="#">NAAC-IQAC</a></li><li><a href="#">KVKs &amp; Research</a></li><li><a href="#">Placements · NSS / NCC</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 University of Agricultural Sciences, Bangalore. All rights reserved.</span>
+      <span>Krishimela 2025 · ಕೃಷಿಮೇಳ · 13–16 November</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+  const tabs=document.querySelectorAll('#schedTabs button'),panels=document.querySelectorAll('.sched-panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelector('.sched-panel[data-day="'+t.dataset.day+'"]').classList.add('active');
+  }));
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
